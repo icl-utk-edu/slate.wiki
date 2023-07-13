@@ -1,0 +1,25 @@
+# Usage:
+# `make` will generate ${docs}, repeating pdflatex and bibtex as needed.
+# `make continuous` will generate ${docs}, then wait for edits to files
+# and regenerate whenever files are saved.
+
+docs = example.pdf
+base = ${basename ${docs}}
+deps = ${addsuffix .d, ${base}}
+
+FLAGS = -pdf -bibtex
+
+all: ${docs}
+
+continuous: FLAGS += -pvc
+continuous: ${docs}
+
+%.pdf: %.tex
+	latexmk ${FLAGS} -M -MF $*.d $*
+
+# -pdf avoids apparently spurious warning
+clean:
+	latexmk -C -pdf
+	-rm -f ${deps}
+
+-include ${deps}

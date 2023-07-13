@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+\usepackage[usenames,dvipsnames,svgnames,table,xcdraw]{xcolor}
+\usepackage[font=small,labelfont=bf,font=sf]{caption}
+
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=DarkSlateBlue]{hyperref}
+\usepackage{doi}  % link doi in references
+
+\usepackage{graphicx}             % \includegraphics
+\usepackage[numbers]{natbib}      % \citet
+%\usepackage[bf,sf,SF]{subfigure}  % \subfigure; match caption fonts above. TODO
+\usepackage[subcaption]           % replaces older subfig and subfigure
+\usepackage[capitalize,noabbrev]{cleveref}  % \cref and \Cref.
+\usepackage{algorithm}            % \begin{algorithm} (like figure)
+
+%---------- algorithmicx pseudocode
+\usepackage{algpseudocode}  % \begin{algorithmic}
+
+% Function name in plain text instead of \textsc (small caps).
+\algrenewcommand\textproc{}
+
+% C++ style comments
+\algrenewcommand{\algorithmiccomment}[1]{\textcolor{blue}{// #1}}
+
+% No "do" after "for/while"
+\algrenewcommand\algorithmicdo{}
+
+% No "for/while/if" after "end"
+\algrenewtext{EndIf}   {\algorithmicend}
+\algrenewtext{EndFor}  {\algorithmicend}
+\algrenewtext{EndWhile}{\algorithmicend}
+
+%---------- code listings
+\usepackage{listings}  % \lstinline and \begin{lstlisting}
+\lstset{
+    language=C++,
+    basicstyle={\ttfamily},
+    %basicstyle={\ttfamily\lst@ifdisplaystyle\scriptsize\fi},
+    %backgroundcolor=\color{WhiteSmoke},
+    identifierstyle=\color{Black},
+    keywordstyle=\bfseries\color{DarkSlateBlue},
+    stringstyle=\color{SeaGreen},
+    commentstyle=\color{MediumSlateBlue},
+    showstringspaces=false,
+    numbers=left,
+    numberstyle={\ttfamily\scriptsize},
+    numbersep=2em,
+    xleftmargin=2.5em,
+    mathescape=true,
+    escapechar={@},
+}
+
+%----------
+% Make all paragraphs noindent.
+\setlength{\parindent}{0in}
+
+% Shrink space before Chapter, per
+% https://tex.stackexchange.com/questions/63390/how-to-decrease-spacing-before-chapter-title
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-50pt}{40pt}
+
+% Convenience macros
+\newcommand{\abs      }[1]{\left\lvert  #1 \right\rvert }
+\newcommand{\norm     }[1]{\left\lVert  #1 \right\rVert }
+\newcommand{\parens   }[1]{\left(       #1 \right)      }
+\newcommand{\brackets }[1]{\left[       #1 \right]      }
+\newcommand{\angles   }[1]{\left\langle #1 \right\rangle}
+\newcommand{\braces   }[1]{\left\{      #1 \right\}     }
+\newcommand{\floor    }[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil     }[1]{\left\lceil  #1 \right\rceil }
+
+\begin{document}
+
+%===============================================================================
+%---------------------------------------- Chapter and Section
+%% chapters only apply to reports.
+% \chapter{Style Guide}
+% \label{chap:style-guide}
+
+\section{General}
+\label{sec:general}
+
+%---------------------------------------- Refs
+\paragraph{Cleveref:}
+%\Cref{chap:matrix} has several sections.
+Equations and lists are covered in \cref{sec:general},
+figures in \cref{sec:figures}, and
+algorithms in \cref{sec:algorithms}.
+
+\subsection{Equations}
+\label{sec:general:equations}
+
+%---------------------------------------- Numbered equations
+\paragraph{Equations:}
+The QR factorizations is used to solve
+\begin{equation} \label{eqn:AX=B}
+    op(A) X \approx B,
+\end{equation}
+where $op(A) = A$ or $A^H$. Solve \cref{eqn:AX=B} by minimizing the residual,
+\begin{equation} \label{eqn:residual}
+    \norm{ op(A) X - B }_2.
+\end{equation}
+
+\subsection{Lists}
+\label{sec:general:lists}
+
+%---------------------------------------- Bullet list
+\paragraph{Bullet list:}
+\begin{itemize}
+    \item Item 1
+    \item Item 2
+\end{itemize}
+
+%---------------------------------------- Enumerated (numbered) list
+\paragraph{Enumerated (numbered) list:}
+\begin{enumerate}
+    \item First step.
+    \item Second step.
+\end{enumerate}
+
+%---------------------------------------- Description list
+\paragraph{Description (definition) list:}
+\begin{description}
+    \item[UserOwned:]  User allocated tile.
+    \item[SlateOwned:] SLATE allocated tile.
+\end{description}
+
+%===============================================================================
+\clearpage
+\section{Figures and Tables}
+\label{sec:figures}
+
+%---------------------------------------- References
+\paragraph{Cleveref:}
+A matrix is illustrated in \cref{fig:matrix}.
+\Cref{fig:bulge:band} is a sub-figure, and
+\cref{fig:bulge:bidiagonal} is another.
+We can reference \cref{fig:matrix,fig:bulge} together.
+\Cref{tbl:data} lists results.
+
+%---------------------------------------- Figure
+% In preamble:
+% \usepackage{graphicx}
+% Normally don't put [h]; it's here to make the example PDF look okay.
+\begin{figure}[h]
+    \centering
+    % no .pdf needed in filename
+    \includegraphics[width=0.5\textwidth]{figures/matrix}
+    \caption{General matrix.}
+    \label{fig:matrix}
+\end{figure}
+
+%---------------------------------------- Sub-figure
+% In preamble:
+% \usepackage{subfig}
+% Normally don't put [h]; it's here to make the example PDF look okay.
+\begin{figure}[h]
+    \centering
+    \subfigure[initial band matrix]{
+        \includegraphics[scale=2.0]{figures/band}
+        \label{fig:bulge:band}
+    }
+    \subfigure[bidiagonal matrix]{
+        \includegraphics[scale=2.0]{figures/bidiagonal}
+        \label{fig:bulge:bidiagonal}
+    }
+    \caption{Two stage algorithm.}
+    \label{fig:bulge}
+\end{figure}
+
+%---------------------------------------- Table
+% Normally don't put [h]; it's here to make the example PDF look okay.
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|rrr}
+                    &  Column 1  &  Column 2  &  Column 3  \\
+        \hline
+        First Row   &      1.00  &      2.00  &      3.00  \\
+        Second Row  &     21.00  &     22.00  &     23.00  \\
+        Third Row   &    301.00  &    302.00  &    303.00  \\
+    \end{tabular}
+    \caption{Data.}
+    \label{tbl:data}
+\end{table}
+
+%===============================================================================
+\clearpage
+\section{Algorithms}
+\label{sec:algorithms}
+
+%---------------------------------------- Inline listings
+\paragraph{Inline listings:}
+A SLATE matrix uses the \lstinline|std::map| container as:
+\begin{lstlisting}[numbers=none,gobble=4]
+    std::map< std::tuple< int64_t, int64_t >,
+              TileNode<scalar_t>* >
+\end{lstlisting}
+
+%---------------------------------------- Algorithm C++ code listing
+% In preamble:
+% \usepackage{algorithm}
+% \usepackage{listings}
+% Listings can span several pages; see SLATE Developers' Guide.
+% Set gobble to strip off indentation.
+Cholesky factorization is shown in \cref{alg:potrf};
+actual code is omitted in line \ref{alg:potrf:line}.
+Vector max norm is implemented by \cref{alg:iamax}.
+NaN is handled inconsistently by line \ref{alg:iamax:nan}.
+
+\begin{algorithm}
+    \begin{lstlisting}[gobble=8]
+        void potrf( HermitianMatrix<scalar_t>& A );
+        {
+            // code omitted  @\label{alg:potrf:line}@
+        }
+    \end{lstlisting}
+    \caption{Cholesky \lstinline{slate::potrf} C++ code.}
+    \label{alg:potrf}
+\end{algorithm}
+
+%---------------------------------------- Algorithmicx pseudocode
+% In preamble:
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+\begin{algorithm}
+    \begin{algorithmic}[1]
+        \Function{iamax}{$x$}
+            \State $idx = 1$
+            \State $val = \abs{x_1}$
+            \For {$i = 2, \dots, n$}
+                \If {$\abs{x_i} > val$} \Comment{not robust for NaN.} \label{alg:iamax:nan}
+                    \State $idx = i$
+                    \State $val = \abs{x_i}$
+                \EndIf
+            \EndFor
+            \State \Return $\{ idx, val \}$ \Comment{tuple}
+        \EndFunction
+    \end{algorithmic}
+    \caption{Vector max norm pseudocode.}
+    \label{alg:iamax}
+\end{algorithm}
+
+%===============================================================================
+% Bibliography
+\clearpage
+\section{Citations}
+
+Level 2 and 3 BLAS were introduced
+by \citet{dongarra1988extended, dongarra1990set},
+building on Level 1 BLAS~\cite{lawson1979basic}.
+\verb+citet+ requires the natbib package and a natbib bibliographystyle
+like plainnat, unsrtnat, etc., otherwise you'll just get ``(author?)''.
+
+%\bibliographystyle{plain}  % sorted by author; doesn't support citet
+\bibliographystyle{plainnat}  % sorted by author
+%\bibliographystyle{unsrtnat}  % sorted by citation order
+\bibliography{example}
+
+\end{document}
