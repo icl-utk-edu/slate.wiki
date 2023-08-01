@@ -4,7 +4,7 @@ SLATE Users
 * [Coverage](coverage.md)
 * Machine specific notes: installation, running, performance, etc.
     * Oak Ridge OLCF
-        * [summit](machines-summit.md)
+        * [summit](machines-summit)
         * [crusher](machines/crusher.md)
         * [spock](machines/spock.md)
         * [spock, netlib scalapack](machines/spock-netlibscalapack.md)
