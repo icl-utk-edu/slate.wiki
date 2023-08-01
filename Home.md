@@ -5,7 +5,7 @@ SLATE Users
 * Machine specific notes: installation, running, performance, etc.
     * Oak Ridge OLCF
         * [summit](summit)
-        * [crusher](crusher)
+        * [frontier and crusher](frontier)
         * [spock](spock)
         * [spock, netlib scalapack](spock-netlibscalapack)
     * ICL
