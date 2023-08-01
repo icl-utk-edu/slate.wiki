@@ -41,7 +41,7 @@ Running
 
 The SLATE tests can be run as
 ```
-srun -A $ACCOUNT_NUM -t 5:00 -J slate_example -N 1 -n 8 -c 7 --gpus-per-node=8 --ntasks-per-gpu=1 --threads-per-core=1 --gpu-bind=closest test/tester  --type d --nb 512 posv
+srun -A $ACCOUNT_NUM -t 5:00 -J slate_example -N 1 -n 8 -c 7 --gpus-per-node=8 --ntasks-per-gpu=1 --threads-per-core=1 --gpu-bind=closest test/tester  --type d --target d --nb 512 posv
 ```
 
 Alternatively, the job can be submitted as a batch script.
@@ -53,7 +53,7 @@ Alternatively, the job can be submitted as a batch script.
 #SBATCH -o %x-%j.out
 #SBATCH -N 1
 
-srun -n 8 -c 7 --gpus-per-node=8 --ntasks-per-gpu=1 --threads-per-core=1 --gpu-bind=closest test/tester --type d --nb 512 posv
+srun -n 8 -c 7 --gpus-per-node=8 --ntasks-per-gpu=1 --threads-per-core=1 --gpu-bind=closest test/tester --target d --type d --nb 512 posv
 ```
 
 Tuning notes
