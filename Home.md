@@ -4,13 +4,13 @@ SLATE Users
 * [Coverage](coverage.md)
 * Machine specific notes: installation, running, performance, etc.
     * Oak Ridge OLCF
-        * [summit](machines-summit)
-        * [crusher](machines/crusher.md)
-        * [spock](machines/spock.md)
-        * [spock, netlib scalapack](machines/spock-netlibscalapack.md)
+        * [summit](summit)
+        * [crusher](crusher)
+        * [spock](spock)
+        * [spock, netlib scalapack](spock-netlibscalapack)
     * ICL
-        * [saturn](machines/saturn.md)
-        * [dopamine](machines/dopamine.md)
+        * [saturn](saturn)
+        * [dopamine](dopamine)
 * Highlights
     * [2022-07](highlights/2022-07.md)
     * [2021-04](highlights/2021-04.md)
