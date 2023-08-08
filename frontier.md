@@ -14,7 +14,8 @@ git clone --recursive https://github.com/icl-utk-edu/slate.git
 
 Currently, the GCC stack appears to be the most robust.  It can be configured as:
 ```
-module load craype-accel-amd-gfx90a
+module purge
+module load craype-accel-amd-gfx90a craype-x86-trento
 module load PrgEnv-gnu rocm
 export MPICH_GPU_SUPPORT_ENABLED=1
 export CPATH=${ROCM_PATH}/include:${CPATH}
