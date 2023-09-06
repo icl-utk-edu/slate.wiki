@@ -12,6 +12,7 @@ SLATE Users
         * [saturn](saturn)
         * [dopamine](dopamine)
 * Highlights
+    * [2023-08](highlights/2023-08.md)
     * [2022-07](highlights/2022-07.md)
     * [2021-04](highlights/2021-04.md)
     * [2020-10](highlights/2020-10.md)
