@@ -37,6 +37,15 @@ END
 Then, the tester can be compiled with `nice make -j 8 tester`.
 
 
+GPU-aware MPI
+--------------------------------------------------------------------------------
+SLATE can utilize GPU-aware MPI when the `SLATE_GPU_AWARE_MPI=1` environement variable is set.
+
+However, there is a known bug when trying to use GPU-aware Cray-MPICH that can result in a hang.  So, `listBcastMT` should not be enabled (as shown above), and the lookahead must be disabled for some routines (including `geqrf` and `getrf_nopiv`).
+
+There is an alternative workaround: setting the `FI_MR_CACHE_MONITOR=kdreg2` environement variable.  However, HPE is still testing this setting, so it should not be used for long-running production jobs.  With the setting, it appears that lookaheads can be used as normal and `listBcastMT` can be enabled (by adding `-DSLATE_HAVE_MT_BCAST` to `CXXFLAGS` during compilation).  If this setting causes problems, inform Neil so that it can be passed on to HPE.
+
+
 Running
 --------------------------------------------------------------------------------
 
